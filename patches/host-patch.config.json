@@ -1,0 +1,21 @@
+{
+  "name": "langsearch-settings-namespace",
+  "baseline": "@deepseek-ai/dsh@0.1.0-rc.6",
+  "layout": "installed package tree: node_modules/@deepseek-ai/dsh-host-apiproxy/...",
+  "out": "patches/langsearch-settings-namespace.patch",
+  "apply": "node patches/apply-settings-namespace.mjs",
+  "check": "node patches/apply-settings-namespace.mjs --check",
+  "seams": [
+    {
+      "file": "node_modules/@deepseek-ai/dsh-host-apiproxy/lib/index.js",
+      "old": "\t\"web-search-deepseek\"\n];",
+      "new": "\t\"web-search-deepseek\",\n\t\"langsearch\"\n];"
+    },
+    {
+      "file": "node_modules/@deepseek-ai/dsh-host-apiproxy/lib/types/api-proxy.js",
+      "old": "'web-search-deepseek',\n];",
+      "new": "'web-search-deepseek',\n    'langsearch'\n];"
+    }
+  ],
+  "removeWhen": "the host retires the WEB_SETTINGS_NAMESPACES allowlist in favor of settings.register() self-exposure"
+}

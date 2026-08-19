@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Smoke test (client bundle + settings card face)
+        run: node scripts/smoke-client.mjs
+
+      - name: Host patch tests (idempotent, convergent, fail-loud)
+        run: node scripts/test-patch.mjs
+
+      - name: Pack dry run (verify the published file list)
+        run: npm pack --dry-run
+
+      - name: Self-contained check (no secrets, no local paths)
+        run: |
+          if grep -rnE "sk-[A-Za-z0-9]{16,}|OneDrive|C:\\\\Users" . --exclude-dir=node_modules; then
+            echo "::error::secret or local path found in the tree"
+            exit 1
+          fi
+          echo "self-contained OK"

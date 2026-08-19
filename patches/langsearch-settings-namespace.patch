@@ -1,0 +1,26 @@
+diff --git a/node_modules/@deepseek-ai/dsh-host-apiproxy/lib/index.js b/b/node_modules/@deepseek-ai/dsh-host-apiproxy/lib/index.js
+index 9e3afa7..d5a92c2 100644
+--- a/node_modules/@deepseek-ai/dsh-host-apiproxy/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-host-apiproxy/lib/index.js
+@@ -892,7 +892,8 @@ const WEB_SETTINGS_NAMESPACES = [
+ 	"permission",
+ 	"ui-conversation",
+ 	"ui-theme",
+-	"web-search-deepseek"
++	"web-search-deepseek",
++	"langsearch"
+ ];
+ /** Provider work budget: at most 100 calls and 2,000 inspected hits. */
+ const SESSION_SEARCH_PROVIDER_CALL_LIMIT = 100;
+diff --git a/node_modules/@deepseek-ai/dsh-host-apiproxy/lib/types/api-proxy.js b/b/node_modules/@deepseek-ai/dsh-host-apiproxy/lib/types/api-proxy.js
+index 44f1a61..c0d2530 100644
+--- a/node_modules/@deepseek-ai/dsh-host-apiproxy/lib/types/api-proxy.js
++++ b/node_modules/@deepseek-ai/dsh-host-apiproxy/lib/types/api-proxy.js
+@@ -49,6 +49,7 @@ const DEFAULT_MAX_MESSAGES = 50;
+  */
+ const WEB_SETTINGS_NAMESPACES = [
+     'agent-loop', 'shell', 'locale', 'permission', 'ui-conversation', 'ui-theme', 'web-search-deepseek',
++    'langsearch'
+ ];
+ /** Provider work budget: at most 100 calls and 2,000 inspected hits. */
+ const SESSION_SEARCH_PROVIDER_CALL_LIMIT = 100;

@@ -1,0 +1,21 @@
+# LangSearch bundle patch for DeepSeek Harness.
+#
+# 1. Points the web capability seam's search provider at LangSearch, so the
+#    built-in `web_search` tool runs on the user's LangSearch account.
+#    (A later patch layer — the profile's own cordis.patch.yml — can point it
+#    back at `anysearch` or `deepseek-official`.)
+#
+# 2. Mounts this plugin as the `web-search-langsearch` row. Its config may be
+#    overridden by a later patch layer, e.g. to use another credential
+#    reference or disable the extra tool.
+- id: web
+  config:
+    searchProvider: langsearch
+
+- insert:
+    - id: web-search-langsearch
+      name: 'langsearch-dsh'
+      config:
+        apiKeyEnv: LANGSEARCH_API_KEY
+        toolEnabled: true
+        maxSummaryChars: 2000

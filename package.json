@@ -1,0 +1,69 @@
+{
+  "name": "langsearch-dsh",
+  "version": "0.3.0",
+  "description": "LangSearch web search provider and langsearch_search tool for DeepSeek Harness",
+  "keywords": [
+    "langsearch",
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh",
+    "cordis",
+    "web-search",
+    "search"
+  ],
+  "license": "MIT",
+  "author": "riozhao",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/foxworld306/langsearch-dsh.git"
+  },
+  "homepage": "https://github.com/foxworld306/langsearch-dsh#readme",
+  "bugs": {
+    "url": "https://github.com/foxworld306/langsearch-dsh/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./browser/client.js",
+    "./http-client": "./lib/client.js",
+    "./provider": "./lib/provider.js",
+    "./tools": "./lib/tools.js",
+    "./invariant": "./lib/invariant.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/**/*.js",
+    "browser/**/*.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node scripts/smoke-client.mjs && node scripts/test-patch.mjs",
+    "link-deps": "node scripts/link-deps.mjs",
+    "check": "node scripts/link-deps.mjs --check",
+    "patch:settings-namespace": "node patches/apply-settings-namespace.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1-rc.1 <5",
+    "@deepseek-ai/dsh-credentials": ">=0.1.0-rc.6 <1",
+    "@deepseek-ai/dsh-settings": ">=0.1.0-rc.6 <1",
+    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.6 <1",
+    "@deepseek-ai/dsh-web": ">=0.1.0-rc.6 <1",
+    "@deepseek-ai/schemastery": ">=3.18.1-rc.1 <4"
+  }
+}
