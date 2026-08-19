@@ -26,7 +26,8 @@ jobs:
 
       - name: Self-contained check (no secrets, no local paths)
         run: |
-          if grep -rnE "sk-[A-Za-z0-9]{16,}|OneDrive|C:\\\\Users" . --exclude-dir=node_modules; then
+          # [O]neDrive: bracketed so the workflow file never matches its own pattern.
+          if grep -rnE "sk-[A-Za-z0-9]{16,}|[O]neDrive|C:\\\\Users" . --exclude-dir=node_modules; then
             echo "::error::secret or local path found in the tree"
             exit 1
           fi

@@ -100,7 +100,7 @@ node patches/apply-settings-namespace.mjs --check    # 只校验；未达规范�
 
 - **搜索报错 `HTTP 429 / rate limit reached`**：LangSearch 按账户等级限流（Free 1 QPS / 60 QPM / 1000 QPD，Tier 1 5 / 200 / 2000，Tier 2 10 / 500 / 10000，Tier 3 30 / 2000 / 100000，见[限流页](https://docs.langsearch.com/limits/api-limits)），不是密钥或配置问题。请在卡片“限流等级”中选择与账户充值对应的等级——客户端会按该等级 QPS 把并发搜索排队限速。仍见 429（例如多个 dsh 进程共用同一账户、或持续超过 QPM/QPD）时，按报错提示等待数秒后单条重试即可。
 - **`dsh plugin add` 提示 pnpm not found**：`dsh plugin` 依赖 pnpm 管理 profile 依赖，先 `npm i -g pnpm` 再重试。
-- **tarball 路径含空格时安装报 ENOENT（Windows）**：dsh CLI 在 Windows 上以 `shell: true` 转发 pnpm，含空格的 tarball 路径会被拆词（例如 OneDrive 默认路径）。把 tarball 放到不含空格的路径（如 `C:\temp\langsearch-dsh-0.3.0.tgz`）再安装，或用 GitHub / npm 方式。
+- **tarball 路径含空格时安装报 ENOENT（Windows）**：dsh CLI 在 Windows 上以 `shell: true` 转发 pnpm，含空格的 tarball 路径会被拆词（某些网盘同步目录的默认路径就带空格）。把 tarball 放到不含空格的路径（如 `C:\temp\langsearch-dsh-0.3.0.tgz`）再安装，或用 GitHub / npm 方式。
 - **升级 dsh 后设置卡片消失**：全局升级会覆盖被补丁的网关文件，重跑 `node patches/apply-settings-namespace.mjs` 并重启 `dsh web`。
 
 ## 文件结构
