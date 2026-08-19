@@ -19,7 +19,7 @@ dsh plugin --profile web add github:foxworld306/langsearch-dsh
 # 方式二：tarball（本仓库 Release v0.3.0 的资产 langsearch-dsh-0.3.0.tgz，或本地 npm pack 的产物）
 dsh plugin --profile web add .\langsearch-dsh-0.3.0.tgz
 
-# 方式三：npm（若已发布）
+# 方式三：npm
 dsh plugin --profile web add langsearch-dsh
 ```
 
