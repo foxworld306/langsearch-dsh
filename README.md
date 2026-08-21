@@ -70,6 +70,7 @@ dsh plugin --profile web remove langsearch-dsh
 - npm：https://www.npmjs.com/package/langsearch-dsh
 - LangSearch 文档：https://docs.langsearch.com
 - 问题反馈：[Issues](https://github.com/foxworld306/langsearch-dsh/issues)
+- 开发者文档：[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)
 
 ## 许可
 
