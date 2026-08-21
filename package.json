@@ -1,6 +1,6 @@
 {
   "name": "langsearch-dsh",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "LangSearch web search provider and langsearch_search tool for DeepSeek Harness",
   "keywords": [
     "langsearch",

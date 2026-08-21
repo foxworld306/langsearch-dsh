@@ -2,6 +2,14 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/)，版本号遵循语义化版本。
 
+## 0.3.1 (2026-08-20)
+
+纯文档/工程化版本，无功能变化：
+
+- README 重写为最终用户视角（功能 / 安装 / 配置 / 卸载），开发者内容移至 `docs/DEVELOPMENT.md`
+- 新增 `docs/CONTRIBUTING.md`（开发与发布流程）与本 Changelog
+- 新增 issue / PR 模板
+
 ## 0.3.0 (2026-08-19)
 
 首次公开发布（GitHub + npm），支持官方安装命令 `dsh plugin add`（npm / github / tarball 三种方式）。
