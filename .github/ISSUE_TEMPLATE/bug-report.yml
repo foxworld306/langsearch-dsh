@@ -1,0 +1,38 @@
+name: Bug 报告
+description: 报告一个 bug（搜索报错、卡片不显示、安装失败等）
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先确认：
+        - 已阅读 [README](https://github.com/foxworld306/langsearch-dsh#readme) 的常见问题一节
+        - **不要粘贴 API Key 或令牌**——涉及密钥的字段一律用 `<REDACTED>` 代替
+  - type: textarea
+    attributes:
+      label: 复现步骤
+      description: 你做了什么、运行的命令
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 实际行为
+      description: 出现了什么错误/现象，贴出关键报错信息
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 期望行为
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 环境
+      description: 插件版本 / DSH 版本（npm list -g @deepseek-ai/dsh）/ Node 版本 / 操作系统 / profile 名
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 其他
+      description: 配置片段（去掉密钥）、dsh --profile <p> --dump-config 的相关行等

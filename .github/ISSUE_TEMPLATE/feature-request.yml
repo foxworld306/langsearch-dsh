@@ -1,0 +1,30 @@
+name: 功能建议
+description: 建议一个新功能或改进
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    attributes:
+      label: 建议的功能
+      description: 想做什么、解决什么问题
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 使用场景
+      description: 什么样的工作流会用到它
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 备选方案
+      description: 现在是怎么绕过的，或者考虑过的其他做法
+  - type: dropdown
+    attributes:
+      label: 我愿意帮忙实现
+      options:
+        - 是，我可以提 PR
+        - 可以出思路，实现看情况
+        - 否，只是建议
+    validations:
+      required: true
